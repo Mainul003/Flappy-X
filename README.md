@@ -1,5 +1,7 @@
 # 🐦 FlappyX — Neon Edition
 
+**Game Developer:** Mainul Fuad
+
 A modern, polished Flappy Bird clone built with **vanilla JavaScript** and the **Canvas API**. No frameworks, no dependencies, no build step — just open `index.html` and play.
 
 [![Live Demo](https://img.shields.io/badge/Play-Live%20Demo-brightgreen)](#)
