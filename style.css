@@ -1,0 +1,301 @@
+/* ============================================================
+   FLAPPY X — style.css
+   Fonts, themes (day/night), layout, screens, HUD, buttons
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600&display=swap');
+
+/* ── DAY theme (default) ──────────────────────────────────── */
+:root {
+  --sky-top:    #1a6dd4;
+  --sky-bot:    #87ceeb;
+  --grd-top:    #4caf50;
+  --grd-bot:    #1b5e20;
+  --grd-line:   #81c784;
+  --pipe-main:  #388e3c;
+  --pipe-dark:  #1b5e20;
+  --pipe-glow:  #66bb6a;
+  --neon:       #1565c0;
+  --accent:     #e53935;
+  --gold:       #f9a825;
+  --txt:        #0d1b2a;
+  --txt-dim:    #455a64;
+  --card:       rgba(255, 255, 255, 0.62);
+  --cborder:    rgba(21, 101, 192, 0.35);
+  --btn-bg:     linear-gradient(135deg, #1976d2, #0d47a1);
+  --btn-clr:    #fff;
+  --btn-sh:     0 4px 22px rgba(25, 118, 210, 0.55);
+  --btn-shh:    0 6px 32px rgba(25, 118, 210, 0.85);
+  --sc-clr:     #1565c0;
+  --sc-glow:    #1565c0;
+  --b1:         #fff176;
+  --b2:         #ffca28;
+  --b3:         #f57f17;
+  --bw:         #f9a825;
+  --bglow:      #fdd835;
+  --cloud:      rgba(255, 255, 255, 0.9);
+  --mtn:        rgba(21, 101, 192, 0.28);
+  --html-bg:    #87ceeb;
+}
+
+/* ── NIGHT theme ──────────────────────────────────────────── */
+body.night {
+  --sky-top:    #020210;
+  --sky-bot:    #0d0d1a;
+  --grd-top:    #003344;
+  --grd-bot:    #001122;
+  --grd-line:   #00f5ff;
+  --pipe-main:  #00e676;
+  --pipe-dark:  #004d40;
+  --pipe-glow:  #00e676;
+  --neon:       #00f5ff;
+  --accent:     #ff2d78;
+  --gold:       #ffd700;
+  --txt:        #e0e0f0;
+  --txt-dim:    #7a7aaa;
+  --card:       rgba(255, 255, 255, 0.05);
+  --cborder:    rgba(0, 245, 255, 0.22);
+  --btn-bg:     linear-gradient(135deg, #00f5ff, #0080ff);
+  --btn-clr:    #000;
+  --btn-sh:     0 0 22px rgba(0, 245, 255, 0.55), 0 0 44px rgba(0, 245, 255, 0.22);
+  --btn-shh:    0 0 32px rgba(0, 245, 255, 0.9),  0 0 64px rgba(0, 245, 255, 0.35);
+  --sc-clr:     #00f5ff;
+  --sc-glow:    #00f5ff;
+  --b1:         #80ffff;
+  --b2:         #00bcd4;
+  --b3:         #006064;
+  --bw:         #0097a7;
+  --bglow:      #00f5ff;
+  --cloud:      rgba(30, 30, 80, 0.55);
+  --mtn:        rgba(0, 245, 255, 0.05);
+  --html-bg:    #0d0d1a;
+}
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--html-bg);
+  font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+  color: var(--txt);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: none; /* disables browser scroll/zoom on touch */
+}
+
+/* ── Game wrapper & Canvas ────────────────────────────────── */
+#wrap {
+  position: relative;
+  width: 100vw;
+  height: 100svh; /* svh = small viewport height, avoids mobile URL-bar jump */
+  overflow: hidden;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Screen overlays ──────────────────────────────────────── */
+.scr {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  z-index: 20;
+}
+.scr.on { opacity: 1; pointer-events: all; }
+
+/* ── Card (dialog box) ────────────────────────────────────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 36px 32px;
+  background: var(--card);
+  border: 1px solid var(--cborder);
+  border-radius: 22px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  min-width: 265px;
+  max-width: 335px;
+  width: 88vw;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+  animation: cpop 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+@keyframes cpop {
+  from { transform: scale(0.83) translateY(16px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* ── Logo ─────────────────────────────────────────────────── */
+.logo {
+  font-family: 'Orbitron', 'Courier New', monospace;
+  font-size: clamp(1.85rem, 7vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+  text-align: center;
+}
+.logo .f { color: var(--neon);   text-shadow: 0 0 18px var(--neon); }
+.logo .x  { color: var(--accent); text-shadow: 0 0 18px var(--accent); margin-left: 4px; }
+
+.tag {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  color: var(--txt-dim);
+  text-transform: uppercase;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+  font-family: 'Orbitron', 'Courier New', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: transform 0.14s, box-shadow 0.14s;
+  padding: 12px 24px;
+  min-width: 165px;
+}
+.bp { background: var(--btn-bg); color: var(--btn-clr); box-shadow: var(--btn-sh); }
+.bp:hover   { transform: translateY(-2px); box-shadow: var(--btn-shh); }
+.bp:active  { transform: scale(0.96); }
+
+.bg2 { background: transparent; color: var(--txt-dim); border: 1px solid var(--cborder); font-size: 0.7rem; }
+.bg2:hover { color: var(--txt); border-color: var(--neon); }
+
+.hint { display: flex; gap: 16px; font-size: 0.7rem; color: var(--txt-dim); }
+
+/* ── HUD (in-game score bar) ──────────────────────────────── */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 13px;
+  z-index: 15;
+  pointer-events: none;
+}
+#hud.off { display: none; }
+#hud > * { pointer-events: all; }
+
+#sbox {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--cborder);
+  border-radius: 11px;
+  padding: 5px 13px;
+  backdrop-filter: blur(10px);
+}
+#slbl {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.48rem;
+  letter-spacing: 2px;
+  color: var(--txt-dim);
+}
+#sv {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--sc-clr);
+  text-shadow: 0 0 10px var(--sc-glow);
+  line-height: 1;
+  transition: transform 0.11s;
+}
+#sv.pop { transform: scale(1.42); }
+
+.hr { display: flex; gap: 7px; }
+
+/* Icon buttons (pause / theme toggle in HUD) */
+.ib {
+  font-size: 0.92rem;
+  padding: 7px 11px;
+  background: var(--card);
+  border: 1px solid var(--cborder);
+  color: var(--txt);
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.14s;
+}
+.ib:hover { border-color: var(--neon); }
+
+/* ── Score board (game over) ──────────────────────────────── */
+.sb {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  padding: 13px 17px;
+  border: 1px solid var(--cborder);
+}
+.sr { display: flex; justify-content: space-between; align-items: center; }
+.sr.best .bv { color: var(--gold); text-shadow: 0 0 8px var(--gold); }
+.sl { font-family: 'Orbitron', monospace; font-size: 0.57rem; letter-spacing: 2px; color: var(--txt-dim); }
+.bv { font-family: 'Orbitron', monospace; font-size: 1.65rem; font-weight: 900; color: var(--neon); }
+.sd { height: 1px; background: var(--cborder); margin: 8px 0; }
+
+#medal {
+  font-size: 2.3rem;
+  min-height: 36px;
+  animation: cpop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.22s both;
+}
+
+/* Screen-specific titles */
+.got {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 0 16px var(--accent);
+  letter-spacing: 3px;
+}
+.pt {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--neon);
+  text-shadow: 0 0 16px var(--neon);
+  letter-spacing: 5px;
+}
+
+/* ── Mobile overrides (< 480px) ───────────────────────────── */
+@media (max-width: 480px) {
+  /* Larger touch targets for fingers */
+  .btn    { min-width: 80vw; padding: 16px 28px; font-size: 0.82rem; border-radius: 14px; }
+  .ib     { padding: 11px 16px; font-size: 1.05rem; }
+  .card   { gap: 18px; padding: 32px 24px; }
+  .bv     { font-size: 1.4rem; }
+  #sv     { font-size: 1.6rem; }
+}
+
+/* ── Developer credit ─────────────────────────────────────── */
+.dev-credit {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  color: var(--txt-dim);
+  text-align: center;
+  margin-top: 4px;
+  opacity: 0.75;
+}
+.dev-credit span {
+  color: var(--neon);
+  font-weight: 600;
+  text-shadow: 0 0 8px var(--neon);
+}
